@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SutaERP — Garment Factory ERP</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head><body>
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="logo">🧵 Suta<span>ERP</span></div>
+    <p class="tag">Garment Factory ERP — HR · Payroll · Merchandising · Production · Inventory · Shipment · Compliance</p>
+    <form id="loginForm">
+      <label>Email<input id="liEmail" type="email" required placeholder="admin@sutaerp.app"></label>
+      <label>Password<input id="liPass" type="password" required placeholder="••••••••"></label>
+      <button class="btn primary wide" type="submit">Log in</button>
+      <p id="loginErr" class="err"></p>
+    </form>
+    <div class="demo-box"><p>One-click demo accounts:</p>
+      <button data-demo="admin@sutaerp.app|Admin@123">Admin</button>
+      <button data-demo="manager@sutaerp.app|Manager@123">Production Manager</button>
+      <button data-demo="staff@sutaerp.app|Staff@123">Line Supervisor</button>
+    </div>
+    <p class="fine">Portfolio demo — all factory, buyer and employee data is fictional and resets on restart.</p>
+  </div>
+</div>
+
+<div id="appView" class="shell hidden">
+  <aside class="sidebar">
+    <div class="logo light">🧵 Suta<span>ERP</span></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><div id="userChip"></div>
+      <button id="resetBtn" class="ghost">↺ Reset demo data</button>
+      <button id="logoutBtn" class="ghost">Log out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuBtn" class="icon-btn">☰</button><h1 id="pageTitle">Dashboard</h1><span id="todayLbl" class="muted"></span></header>
+    <section id="content"></section>
+    <footer class="foot">SutaERP demo · Fictional data · Built by Solaiman Sawon</footer>
+  </main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose" class="icon-btn">✕</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body></html>
