@@ -2,7 +2,7 @@
 
 A complete garment factory ERP web application for the Bangladesh RMG industry: HR, attendance, payroll, merchandising, line production, fabric inventory, export shipment, compliance and accounts — with role-based access, approval workflows and an audit log.
 
-**Live Demo:** _coming soon (Vercel)_
+**Live Demo:** https://sutaerp.vercel.app
 
 > Portfolio demo by [Solaiman Sawon](https://github.com/solaimanSawon). All factory, buyer and employee data is fictional; demo data is in-memory and resets on restart (or via "Reset demo data").
 
