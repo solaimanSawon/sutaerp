@@ -356,3 +356,6 @@ VIEWS.audit = async () => {
   $("#content").innerHTML = `<div class="tblwrap"><table><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Detail</th></tr>
   ${rows.map(a => `<tr><td>${new Date(a.at).toLocaleString()}</td><td>${esc(a.user)}</td><td>${pill(a.role)}</td><td><b>${esc(a.action)}</b></td><td>${esc(a.detail)}</td></tr>`).join("")}</table></div>`;
 };
+
+/* demo auto-login for portfolio screenshots: /?demo=1 */
+if(new URLSearchParams(location.search).get("demo")==="1"){setTimeout(()=>{const b=document.querySelector("[data-demo],[data-fill]");if(b){b.click();const f=document.querySelector("#loginForm");if(f&&b.hasAttribute("data-fill"))f.requestSubmit();}},300);}
