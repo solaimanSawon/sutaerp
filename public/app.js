@@ -72,8 +72,6 @@ async function doLogin(email, password) {
 }
 $("#loginForm").onsubmit = async (e) => { e.preventDefault(); try { await doLogin($("#liEmail").value, $("#liPass").value); } catch (err) { $("#loginErr").textContent = err.message; } };
 document.querySelectorAll("[data-demo]").forEach(b => b.onclick = () => { const [e, p] = b.dataset.demo.split("|"); $("#liEmail").value = e; $("#liPass").value = p; doLogin(e, p).catch(err => $("#loginErr").textContent = err.message); });
-if (token && user) { $("#loginView").classList.add("hidden"); $("#appView").classList.remove("hidden"); $("#userChip").innerHTML = `${esc(user.name)}<small>${esc(user.role)} · ${esc(user.email)}</small>`; renderNav(); route(); }
-
 /* ---------------- Views ---------------- */
 const VIEWS = {};
 VIEWS.dashboard = async () => {
@@ -356,6 +354,9 @@ VIEWS.audit = async () => {
   $("#content").innerHTML = `<div class="tblwrap"><table><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Detail</th></tr>
   ${rows.map(a => `<tr><td>${new Date(a.at).toLocaleString()}</td><td>${esc(a.user)}</td><td>${pill(a.role)}</td><td><b>${esc(a.action)}</b></td><td>${esc(a.detail)}</td></tr>`).join("")}</table></div>`;
 };
+
+/* restore saved session — must run after VIEWS is defined above */
+if (token && user) { $("#loginView").classList.add("hidden"); $("#appView").classList.remove("hidden"); $("#userChip").innerHTML = `${esc(user.name)}<small>${esc(user.role)} · ${esc(user.email)}</small>`; renderNav(); route(); }
 
 /* demo auto-login for portfolio screenshots: /?demo=1 */
 if(new URLSearchParams(location.search).get("demo")==="1"){setTimeout(()=>{const b=document.querySelector("[data-demo],[data-fill]");if(b){b.click();const f=document.querySelector("#loginForm");if(f&&b.hasAttribute("data-fill"))f.requestSubmit();}},300);}
